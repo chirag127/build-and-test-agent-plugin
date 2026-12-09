@@ -1,0 +1,22 @@
+{
+  "name": "build-and-test-agent-plugin",
+  "version": "0.2.0",
+  "description": "ak-build-and-test: task-by-task build, TDD, root-cause debugging, the simplest-change ladder, a verifier agent and an async finish advisor for Claude Code.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check skills hooks tests .claude-plugin package.json tsconfig.json biome.json",
+    "test": "node --test --test-timeout=60000 tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

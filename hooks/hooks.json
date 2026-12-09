@@ -1,0 +1,19 @@
+{
+  "description": "ak-build-and-test finish advisor: after a turn that changed files with no check output and no verifier PASS, wake the session once with a reminder. Async and warn-only.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/scripts/finish-advisor.ts"],
+            "async": true,
+            "asyncRewake": true,
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

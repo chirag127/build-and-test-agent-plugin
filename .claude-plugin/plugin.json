@@ -1,0 +1,46 @@
+{
+  "name": "ak-build-and-test",
+  "version": "0.2.0",
+  "description": "Build, test, debug and verify: task-by-task building with per-task review, test-first work, root-cause debugging, the simplest-change ladder, a fresh-context verifier and an async finish advisor.",
+  "author": { "name": "chirag127", "url": "https://github.com/chirag127" },
+  "homepage": "https://github.com/chirag127/build-and-test-agent-plugin",
+  "repository": "https://github.com/chirag127/build-and-test-agent-plugin",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "tdd",
+    "debugging",
+    "build",
+    "fix-loop",
+    "subagents",
+    "performance",
+    "simplicity",
+    "verification",
+    "evidence",
+    "hooks",
+    "definition-of-done"
+  ],
+  "engines": { "claude-code": ">=2.1.331" },
+  "userConfig": {
+    "enabled": {
+      "type": "boolean",
+      "title": "Finish advisor",
+      "description": "Wake the session with a reminder when a turn changed files but shows no check output and no verifier PASS.",
+      "default": true
+    },
+    "max_rounds": {
+      "type": "number",
+      "title": "Reminder cap",
+      "description": "Most reminders in a row before the advisor goes quiet until a verified turn.",
+      "default": 3,
+      "min": 1,
+      "max": 10
+    },
+    "check_pattern": {
+      "type": "string",
+      "title": "Extra check pattern",
+      "description": "Optional JavaScript regex for your own check commands, such as a custom test script. Empty uses the built-in list.",
+      "default": ""
+    }
+  }
+}

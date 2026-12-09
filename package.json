@@ -1,6 +1,6 @@
 {
   "name": "build-and-test-agent-plugin",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "ak-build-and-test: task-by-task build, TDD, root-cause debugging, the simplest-change ladder, a verifier agent and an async finish advisor for Claude Code.",
   "type": "module",
   "license": "MIT",

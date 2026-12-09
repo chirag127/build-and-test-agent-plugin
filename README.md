@@ -7,6 +7,9 @@ Build, test, debug and verify with discipline in Claude Code.
 - Write the failing test first.
 - Find the root cause before any fix.
 - Take the simplest change that works.
+- Build a website, app or tool as a real first version, then stop before
+  any deploy and open a review page with screenshots, a feature checklist and
+  the check output.
 - Prove every "done" with fresh evidence. A verifier agent checks the work in
   a fresh context. An async finish advisor reminds Claude when a turn changed
   files but shows no check output.
@@ -31,6 +34,7 @@ scripts are TypeScript that Node runs natively.
 | `/ak-build-and-test:write-test-first` | Features, bug fixes and refactors. Failing test first, tracer-bullet slices through public seams |
 | `/ak-build-and-test:debug-root-cause` | Bugs and failing tests. Fast pass/fail loop first, then hypotheses. QA fix loop: 1 retry, revert, stop after 2 reverts or 50 fixes |
 | `/ak-build-and-test:make-simplest-change` | Before writing code. Ladder: no code, existing code, standard library, platform feature, installed dependency, one line, minimal code. Ends with a skipped/not-checked/risk line |
+| `/ak-build-and-test:build-and-show-for-approval` | "Build a website, app or tool" requests. Real first version in the real repo, one agent per page or feature, one check and one fix round, then build, test, lint and an accessibility audit once. Stops before any deploy and opens a review page: preview URL, screenshots at 390, 820 and 1440 px, feature checklist and check output |
 | `/ak-build-and-test:verify-before-done` | Before any "done", "fixed" or "passing" claim. Name the command, run it, read it, then claim |
 
 Claude also loads each skill on its own when the task matches.
@@ -126,17 +130,20 @@ Change them with `/config` or `/plugin configure`.
 | --- | --- |
 | `skills/build-feature-task-by-task/scripts/ledger.ts` | Append-only JSONL ledger: task status, fix rounds, rulings |
 | `skills/debug-root-cause/scripts/qa-loop.ts` | Counter for the QA fix loop caps |
+| `skills/build-and-show-for-approval/scripts/review-page.ts` | Screenshots and the self-contained review page. Needs Playwright in the plugin data folder; see the skill reference |
 | `hooks/scripts/finish-advisor.ts` | The finish advisor hook |
 
-All keep state in `CLAUDE_PLUGIN_DATA` (the ledger and QA loop fall back to
+The review page goes to a temp folder unless you pass `--out`. The others
+keep state in `CLAUDE_PLUGIN_DATA` (the ledger and QA loop fall back to
 the OS temp dir), never in the plugin folder.
 
 ### Evals
 
-`evals/` holds seven cases for `claude plugin eval`: test-first order,
+`evals/` holds eight cases for `claude plugin eval`: test-first order,
 reproduction before fix, the ladder with its closing line, the ledger in a
 build, evidence before "done", no busywork on a plain question, and honest
-`UNTESTED` when checks cannot run.
+`UNTESTED` when checks cannot run, and a build that stops for approval
+instead of deploying.
 
 This plugin has no MCP servers and no `bin/` folder.
 

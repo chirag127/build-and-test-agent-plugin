@@ -11,14 +11,20 @@ license: MIT
 
 ## What it is
 
-A Claude Code plugin with five skills (`build-feature-task-by-task`,
+A Claude Code plugin with six skills (`build-feature-task-by-task`,
+`build-and-show-for-approval`,
 `write-test-first`, `debug-root-cause`, `make-simplest-change`,
 `verify-before-done`), five agents (`tdd-guide`, `debugger`,
 `build-resolver`, `performance-optimizer`, `verifier`), one async Stop hook
-(the finish advisor) and two helper scripts.
+(the finish advisor) and three helper scripts.
 
 ## Decisions
 
+- 2026-12-09: added `build-and-show-for-approval` and `review-page.ts` (user
+  decision). It builds the real first version in fast mode, stops before any
+  deploy, and opens a self-contained review page. Playwright resolves from
+  `--data-dir`, `CLAUDE_PLUGIN_DATA` or the project, with no heavy package
+  dependency in this repo.
 - 2026-12-09: the former verify plugin merged in (user decision). One plugin
   now covers build, test and verify, so `build-feature-task-by-task` no
   longer needs a

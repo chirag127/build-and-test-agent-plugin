@@ -10,11 +10,11 @@ natively by Node 24.2 or newer.
 ## Layout
 
 - `.claude-plugin/plugin.json`: manifest and `userConfig`.
-- `skills/<name>/SKILL.md`: five skills, details in `references/`.
+- `skills/<name>/SKILL.md`: six skills, details in `references/`.
 - `agents/*.md`: five agents, including `verifier`.
 - `hooks/hooks.json`: one Stop hook, `async` and `asyncRewake`.
 - `hooks/scripts/finish-advisor.ts`: the hook script.
-- `skills/*/scripts/*.ts`: the ledger and QA loop scripts.
+- `skills/*/scripts/*.ts`: the ledger, QA loop and review page scripts.
 - `tests/*.test.ts`: `node:test` structure and behavior tests.
 - `evals/<case>/`: `claude plugin eval` cases.
 - `.gitattributes`: LF for all text files. Biome expects LF, so keep it.

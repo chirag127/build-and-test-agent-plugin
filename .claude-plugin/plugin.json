@@ -1,7 +1,7 @@
 {
   "name": "ak-build-and-test",
-  "version": "0.2.0",
-  "description": "Build, test, debug and verify: task-by-task building with per-task review, test-first work, root-cause debugging, the simplest-change ladder, a fresh-context verifier and an async finish advisor.",
+  "version": "0.3.0",
+  "description": "Build, test, debug and verify: task-by-task building with per-task review, test-first work, root-cause debugging, the simplest-change ladder, build-and-show-for-approval with a review page, a fresh-context verifier and an async finish advisor.",
   "author": { "name": "chirag127", "url": "https://github.com/chirag127" },
   "homepage": "https://github.com/chirag127/build-and-test-agent-plugin",
   "repository": "https://github.com/chirag127/build-and-test-agent-plugin",
@@ -18,7 +18,9 @@
     "verification",
     "evidence",
     "hooks",
-    "definition-of-done"
+    "definition-of-done",
+    "review",
+    "approval"
   ],
   "engines": { "claude-code": ">=2.1.331" },
   "userConfig": {

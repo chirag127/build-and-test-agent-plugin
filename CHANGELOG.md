@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0
+
+- New skill `build-and-show-for-approval`. Claude picks it for "build a
+  website, app or tool" requests. It builds a real first version with one
+  agent per page or feature, one check and one fix round. It runs build,
+  test, lint and an accessibility audit once. Then it stops before any
+  deploy and shows a review page.
+- New script `review-page.ts`. It takes screenshots at 390, 820 and 1440 px
+  with Playwright, loaded from the plugin data folder. It writes a
+  self-contained `review.html` with the preview
+  URL, the feature checklist and the check output, and opens it. `--dir`
+  serves a static folder on a free loopback port.
+- Tests for the review page builder, the static server and the CLI. The
+  real-browser test skips when Playwright is not found.
+- New eval case `build-and-show`.
+
 ## 0.2.0
 
 - Merged in `ak-verify` (repo `verify-agent-plugin`). Its parts are renamed

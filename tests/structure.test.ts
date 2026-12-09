@@ -98,6 +98,7 @@ const COLORS = new Set(['red', 'blue', 'green', 'yellow', 'purple', 'orange', 'p
 const GRADER_TYPES = /^(regex|tool_used|tool_order|file_exists|llm|baseline)$/;
 
 const EXPECTED_SKILLS = [
+  'build-and-show-for-approval',
   'build-feature-task-by-task',
   'debug-root-cause',
   'make-simplest-change',
@@ -109,7 +110,7 @@ const EXPECTED_AGENTS = ['build-resolver', 'debugger', 'performance-optimizer', 
 test('plugin.json has the required metadata', () => {
   const manifest = JSON.parse(read('.claude-plugin/plugin.json'));
   assert.equal(manifest.name, 'ak-build-and-test');
-  assert.equal(manifest.version, '0.2.0');
+  assert.equal(manifest.version, '0.3.0');
   assert.equal(manifest.license, 'MIT');
   assert.equal(manifest.author.name, 'chirag127');
   assert.equal(manifest.repository, 'https://github.com/chirag127/build-and-test-agent-plugin');
@@ -156,6 +157,8 @@ test('planned layout exists', () => {
     'skills/make-simplest-change/references/closing-line.md',
     'skills/verify-before-done/references/evidence-table.md',
     'skills/verify-before-done/references/waivers.md',
+    'skills/build-and-show-for-approval/references/review-page.md',
+    'skills/build-and-show-for-approval/scripts/review-page.ts',
     'hooks/hooks.json',
     'hooks/scripts/finish-advisor.ts',
     'README.md',
@@ -281,7 +284,7 @@ test('no permissions.deny and no MCP alwaysLoad anywhere in the plugin config', 
 
 test('eval cases have a prompt body and typed graders', () => {
   const cases = [...new Set(files.filter(f => f.startsWith('evals/')).map(f => f.split('/')[1]))];
-  assert.ok(cases.length >= 7, 'at least seven eval cases');
+  assert.ok(cases.length >= 8, 'at least eight eval cases');
   for (const c of cases) {
     assert.ok(files.includes(`evals/${c}/prompt.md`), `${c} has prompt.md`);
     const body = read(`evals/${c}/prompt.md`)
